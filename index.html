@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT VOID</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    height: 65px;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #19233a;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #42a5ff;
+}
+
+.subtitle {
+    color: #687b9b;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 3px;
+}
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    margin: 15px auto;
+}
+
+.profile {
+    background: #101827;
+    border: 1px solid #1c3150;
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.profile small {
+    color: #778ba9;
+}
+
+.profile h3 {
+    color: #42a5ff;
+    margin-top: 7px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.menu-btn {
+    display: block;
+    width: 100%;
+    padding: 19px;
+    margin: 15px 0;
+    background: #111c30;
+    border: 1px solid #23466e;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.menu-btn:active {
+    background: #18375a;
+}
+
+.menu-btn span {
+    display: block;
+    color: #7895b9;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.primary {
+    background: #1265ad;
+    border: none;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.back {
+    background: none;
+    border: none;
+    color: #55aaff;
+    font-size: 15px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.players {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    gap: 10px;
+}
+
+.player {
+    background: #111c30;
+    border: 1px solid #203957;
+    padding: 13px 8px;
+    border-radius: 10px;
+    width: 50%;
+    text-align: center;
+}
+
+.player h3 {
+    color: #48aaff;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.player p {
+    font-size: 12px;
+    color: #91a2ba;
+    overflow-wrap: anywhere;
+}
+
+.stats {
+    text-align: center;
+    color: #8498b5;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    width: 100%;
+    max-width: 330px;
+    margin: 12px auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: #111c30;
+    border: 1px solid #284365;
+    border-radius: 10px;
+    color: #42a5ff;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cell.o {
+    color: #e5a2ff;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.status {
+    text-align: center;
+    color: #91bfff;
+    min-height: 32px;
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.game-actions button {
+    flex: 1;
+    padding: 14px 5px;
+    margin: 0;
+}
+
+.difficulty {
+    background: #111c30;
+    border: 1px solid #23466e;
+    border-radius: 10px;
+    padding: 19px;
+    width: 100%;
+    margin: 12px 0;
+    color: white;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.difficulty:active {
+    background: #18375a;
+}
+
+.notice {
+    background: #111c30;
+    border: 1px solid #284365;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: #a9bad0;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    color: #465671;
+    font-size: 11px;
+    padding: 15px;
+}
+
+/* GAME LAYOUT */
+
+body.playing {
+    overflow: hidden;
+}
+
+body.playing footer {
+    display: none;
+}
+
+#game.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    height: calc(100vh - 65px);
+    height: calc(100dvh - 65px);
+
+    margin: 0 auto;
+    padding: 8px 0;
+    overflow: hidden;
+}
+
+#game .back,
+#game h2,
+#game .players,
+#game .stats,
+#game .status,
+#game .game-actions {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+#game .back {
+    margin-bottom: 6px;
+}
+
+#game h2 {
+    margin-bottom: 8px;
+}
+
+#game .players {
+    margin: 7px 0;
+}
+
+#game .player {
+    padding: 10px 6px;
+}
+
+#game .stats {
+    margin: 5px 0;
+}
+
+#game .board {
+    flex-shrink: 0;
+    margin: 8px auto;
+}
+
+#game .status {
+    margin: 5px 0;
+    min-height: 32px;
+}
+
+@media(max-height: 700px) {
+
+    #game .player {
+        padding: 7px 5px;
+    }
+
+    #game .players {
+        margin: 4px 0;
+    }
+
+    #game .board {
+        margin: 5px auto;
+    }
+
+    #game .status {
+        margin: 3px 0;
+    }
+
+    #game .game-actions button {
+        padding: 11px 5px;
+    }
+}
+
+/* RESULT SCREEN */
+
+.result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(4, 7, 15, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.result-overlay.active {
+    display: flex;
+}
+
+.result-box {
+    width: 100%;
+    max-width: 350px;
+    background: #101827;
+    border: 1px solid #28466b;
+    border-radius: 16px;
+    padding: 35px 22px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(30, 120, 220, 0.12);
+}
+
+.result-box h2 {
+    font-size: 30px;
+    color: #42a5ff;
+    margin-bottom: 12px;
+}
+
+.result-box p {
+    color: #91a2ba;
+    margin-bottom: 25px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.result-box button {
+    margin: 10px 0;
+}
+
+.result-box .menu-btn {
+    padding: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VOID</div>
+    <div class="subtitle">PROJECT VOID STUDIOS</div>
+</header>
+
+<div class="container">
+
+<!-- MAIN MENU -->
+
+<section id="home" class="screen active">
+
+    <div class="profile">
+        <small>PLAYER IDENTITY</small>
+        <h3 id="username"></h3>
+    </div>
+
+    <h2>SELECT GAME MODE</h2>
+
+    <button class="menu-btn primary" onclick="showScreen('difficulty')">
+        PLAYER VS AI
+        <span>Challenge the computer</span>
+    </button>
+
+    <button class="menu-btn" onclick="quickPlay()">
+        QUICK PLAY
+        <span>Find another online player</span>
+    </button>
+
+</section>
+
+
+<!-- DIFFICULTY -->
+
+<section id="difficulty" class="screen">
+
+    <button class="back" onclick="showScreen('home')">
+        ← MAIN MENU
+    </button>
+
+    <h2>SELECT DIFFICULTY</h2>
+
+    <button class="difficulty" onclick="startAI('easy')">
+        EASY
+    </button>
+
+    <button class="difficulty" onclick="startAI('normal')">
+        NORMAL
+    </button>
+
+    <button class="difficulty" onclick="startAI('hard')">
+        HARD
+    </button>
+
+    <button class="difficulty" onclick="startAI('hell')">
+        HELL
+    </button>
+
+</section>
+
+
+<!-- GAME -->
+
+<section id="game" class="screen">
+
+    <button class="back" onclick="goHome()">
+        ← MAIN MENU
+    </button>
+
+    <h2>TIC TAC TOE</h2>
+
+    <div class="players">
+
+        <div class="player">
+            <h3>YOU · X</h3>
+            <p id="playerName"></p>
+        </div>
+
+        <div class="player">
+            <h3>OPPONENT · O</h3>
+            <p id="opponentName">VOID AI</p>
+        </div>
+
+    </div>
+
+    <div class="stats" id="score">
+        Wins: 0 | Losses: 0 | Draws: 0
+    </div>
+
+    <div class="board">
+
+        <button class="cell" onclick="play(0)"></button>
+        <button class="cell" onclick="play(1)"></button>
+        <button class="cell" onclick="play(2)"></button>
+
+        <button class="cell" onclick="play(3)"></button>
+        <button class="cell" onclick="play(4)"></button>
+        <button class="cell" onclick="play(5)"></button>
+
+        <button class="cell" onclick="play(6)"></button>
+        <button class="cell" onclick="play(7)"></button>
+        <button class="cell" onclick="play(8)"></button>
+
+    </div>
+
+    <div class="status" id="status">
+        Your turn.
+    </div>
+
+    <div class="game-actions">
+
+        <button class="menu-btn primary" onclick="restart()">
+            RESTART
+        </button>
+
+        <button class="menu-btn" onclick="goHome()">
+            EXIT
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- QUICK PLAY -->
+
+<section id="quick" class="screen">
+
+    <button class="back" onclick="showScreen('home')">
+        ← MAIN MENU
+    </button>
+
+    <h2>QUICK PLAY</h2>
+
+    <div class="notice">
+
+        <h3 style="color:#42a5ff;margin-bottom:12px;">
+            ONLINE MATCHMAKING
+        </h3>
+
+        Online multiplayer is not connected yet.
+
+        <br><br>
+
+        The matchmaking system will automatically
+        find another available player once our
+        online server is connected.
+
+        <br><br>
+
+        <span style="color:#42a5ff;">
+            COMING SOON
+        </span>
+
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    PROJECT VOID STUDIOS © 2026
+</footer>
+
+
+<!-- RESULT OVERLAY -->
+
+<div class="result-overlay" id="resultOverlay">
+
+    <div class="result-box">
+
+        <h2 id="resultTitle">VICTORY!</h2>
+
+        <p id="resultMessage">Match completed.</p>
+
+        <button class="menu-btn primary" onclick="restart()">
+            RETRY
+        </button>
+
+        <button class="menu-btn" onclick="goHome()">
+            MAIN MENU
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// RANDOM USERNAME
+
+const adjectives = [
+    "Shadow", "Void", "Dark", "Silent",
+    "Crimson", "Phantom", "Frozen",
+    "Mystic", "Lunar", "Storm"
+];
+
+const nouns = [
+    "Knight", "Wolf", "Dragon", "Hunter",
+    "Blade", "Phoenix", "Ghost",
+    "King", "Raven", "Lord"
+];
+
+function generateUsername() {
+
+    const a = adjectives[
+        Math.floor(Math.random() * adjectives.length)
+    ];
+
+    const n = nouns[
+        Math.floor(Math.random() * nouns.length)
+    ];
+
+    const number = Math.floor(Math.random() * 9000) + 1000;
+
+    return a + n + number;
+}
+
+let username = generateUsername();
+
+document.getElementById("username").textContent = username;
+document.getElementById("playerName").textContent = username;
+
+
+// NAVIGATION
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.body.classList.toggle("playing", id === "game");
+
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+
+    clearTimeout(aiTimer);
+
+    gameActive = false;
+    aiThinking = false;
+
+    document.getElementById("resultOverlay").classList.remove("active");
+
+    showScreen("home");
+}
+
+
+// GAME VARIABLES
+
+let cells = ["","","","","","","","",""];
+
+let gameActive = false;
+let aiThinking = false;
+let difficulty = "easy";
+
+let wins = 0;
+let losses = 0;
+let draws = 0;
+
+let aiTimer = null;
+
+const winningLines = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
+];
+
+
+// START AI
+
+function startAI(level) {
+
+    difficulty = level;
+
+    document.getElementById("opponentName").textContent =
+        "VOID AI · " + level.toUpperCase();
+
+    restart();
+}
+
+
+// RESTART
+
+function restart() {
+
+    clearTimeout(aiTimer);
+
+    document.getElementById("resultOverlay").classList.remove("active");
+
+    cells = ["","","","","","","","",""];
+
+    gameActive = true;
+    aiThinking = false;
+
+    document.getElementById("status").textContent =
+        "Your turn.";
+
+    render();
+    updateScore();
+
+    showScreen("game");
+}
+
+
+// PLAYER MOVE
+
+function play(index) {
+
+    if (!gameActive || aiThinking) return;
+
+    if (cells[index] !== "") return;
+
+    cells[index] = "X";
+
+    render();
+
+    if (checkWinner("X")) {
+        finish("win");
+        return;
+    }
+
+    if (cells.every(cell => cell !== "")) {
+        finish("draw");
+        return;
+    }
+
+    aiThinking = true;
+
+    document.getElementById("status").textContent =
+        "AI is thinking...";
+
+    render();
+
+    aiTimer = setTimeout(aiMove, 450);
+}
+
+
+// FIND WINNING MOVE
+
+function findWinningMove(symbol) {
+
+    for (let i = 0; i < 9; i++) {
+
+        if (cells[i] !== "") continue;
+
+        cells[i] = symbol;
+
+        const winsNow = checkWinner(symbol);
+
+        cells[i] = "";
+
+        if (winsNow) return i;
+    }
+
+    return -1;
+}
+
+
+// AI MOVE
+
+function aiMove() {
+
+    if (!gameActive || !aiThinking) return;
+
+    let available = [];
+
+    cells.forEach((cell, index) => {
+        if (cell === "") available.push(index);
+    });
+
+    if (available.length === 0) {
+        finish("draw");
+        return;
+    }
+
+    let move;
+
+    if (difficulty === "easy") {
+
+        move = randomMove(available);
+
+    }
+
+    else if (difficulty === "normal") {
+
+        move = findWinningMove("O");
+
+        if (move === -1) {
+            move = findWinningMove("X");
+        }
+
+        if (move === -1) {
+            move = randomMove(available);
+        }
+
+    }
+
+    else if (difficulty === "hard") {
+
+        move = findWinningMove("O");
+
+        if (move === -1) {
+            move = findWinningMove("X");
+        }
+
+        if (move === -1 && cells[4] === "") {
+            move = 4;
+        }
+
+        if (move === -1) {
+
+            const corners = [0,2,6,8].filter(
+                i => cells[i] === ""
+            );
+
+            if (corners.length) {
+                move = randomMove(corners);
+            } else {
+                move = randomMove(available);
+            }
+        }
+
+    }
+
+    else if (difficulty === "hell") {
+
+        move = bestMove();
+
+    }
+
+    if (move === -1) {
+        finish("draw");
+        return;
+    }
+
+    cells[move] = "O";
+
+    aiThinking = false;
+
+    render();
+
+    if (checkWinner("O")) {
+        finish("loss");
+        return;
+    }
+
+    if (cells.every(cell => cell !== "")) {
+        finish("draw");
+        return;
+    }
+
+    document.getElementById("status").textContent =
+        "Your turn.";
+}
+
+
+// RANDOM MOVE
+
+function randomMove(list) {
+
+    return list[
+        Math.floor(Math.random() * list.length)
+    ];
+}
+
+
+// HELL DIFFICULTY: MINIMAX
+
+function bestMove() {
+
+    let bestScore = -Infinity;
+    let best = -1;
+
+    for (let i = 0; i < 9; i++) {
+
+        if (cells[i] !== "") continue;
+
+        cells[i] = "O";
+
+        let score = minimax(0, false);
+
+        cells[i] = "";
+
+        if (score > bestScore) {
+            bestScore = score;
+            best = i;
+        }
+    }
+
+    return best;
+}
+
+
+function minimax(depth, maximizing) {
+
+    if (checkWinner("O")) return 10 - depth;
+
+    if (checkWinner("X")) return depth - 10;
+
+    if (cells.every(cell => cell !== "")) return 0;
+
+    if (maximizing) {
+
+        let best = -Infinity;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (cells[i] !== "") continue;
+
+            cells[i] = "O";
+
+            best = Math.max(
+                best,
+                minimax(depth + 1, false)
+            );
+
+            cells[i] = "";
+
+        }
+
+        return best;
+
+    } else {
+
+        let best = Infinity;
+
+        for (let i = 0; i < 9; i++) {
+
+            if (cells[i] !== "") continue;
+
+            cells[i] = "X";
+
+            best = Math.min(
+                best,
+                minimax(depth + 1, true)
+            );
+
+            cells[i] = "";
+
+        }
+
+        return best;
+    }
+}
+
+
+// CHECK WINNER
+
+function checkWinner(symbol) {
+
+    return winningLines.some(line => {
+
+        return line.every(index => cells[index] === symbol);
+
+    });
+
+}
+
+
+// RENDER BOARD
+
+function render() {
+
+    document.querySelectorAll(".cell").forEach((cell,index) => {
+
+        cell.textContent = cells[index];
+
+        cell.classList.toggle("o", cells[index] === "O");
+
+        cell.disabled =
+            cells[index] !== "" ||
+            !gameActive ||
+            aiThinking;
+
+    });
+
+}
+
+
+// FINISH GAME
+
+function finish(result) {
+
+    if (!gameActive) return;
+
+    gameActive = false;
+    aiThinking = false;
+
+    clearTimeout(aiTimer);
+
+    let title = "";
+    let message = "";
+
+    if (result === "win") {
+
+        wins++;
+
+        title = "VICTORY!";
+        message = "Congratulations! You won the match.";
+
+    }
+
+    else if (result === "loss") {
+
+        losses++;
+
+        title = "DEFEAT!";
+        message = "The opponent has won this match.";
+
+    }
+
+    else {
+
+        draws++;
+
+        title = "DRAW!";
+        message = "Neither player won this match.";
+
+    }
+
+    render();
+    updateScore();
+
+    document.getElementById("resultTitle").textContent = title;
+
+    document.getElementById("resultMessage").textContent = message;
+
+    document.getElementById("resultOverlay").classList.add("active");
+}
+
+
+// UPDATE SCORE
+
+function updateScore() {
+
+    document.getElementById("score").textContent =
+        "Wins: " + wins +
+        " | Losses: " + losses +
+        " | Draws: " + draws;
+
+}
+
+
+// QUICK PLAY
+
+function quickPlay() {
+
+    clearTimeout(aiTimer);
+
+    gameActive = false;
+    aiThinking = false;
+
+    showScreen("quick");
+}
+
+</script>
+
+</body>
+  </html>
